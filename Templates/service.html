@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page">
+
+    <!-- HEADER -->
+    <div class="hero">
+        <h1>Our Services</h1>
+        <p>Empowering Financial Decisions with Intelligent Solutions</p>
+    </div>
+
+    <!-- SERVICES -->
+    <div class="services">
+
+        <div class="service-box">
+            <div class="icon">🏦</div>
+            <h3>Loan Prediction</h3>
+            <p>Fast and accurate loan approval prediction using ML models.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">📊</div>
+            <h3>Risk Analysis</h3>
+            <p>Evaluate financial risk using intelligent data-driven analysis.</p>
+        </div>
+
+        <div class="service-box">
+            <div class="icon">💡</div>
+            <h3>Smart Insights</h3>
+            <p>Convert financial data into meaningful business insights.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+/* PAGE */
+.page{
+    max-width:1100px;
+    margin:auto;
+    padding:40px 20px;
+    font-family:'Poppins',sans-serif;
+    color:#fff;
+    background:#0f172a;
+    min-height:100vh;
+}
+
+/* HEADER */
+.hero{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.hero h1{
+    font-size:32px;
+    color:#ffffff;
+}
+
+.hero p{
+    color:#94a3b8;
+    margin-top:8px;
+    font-size:15px;
+}
+
+/* GRID */
+.services{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+/* CARD */
+.service-box{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    transition:0.3s ease;
+}
+
+/* ICON */
+.icon{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+/* TEXT */
+.service-box h3{
+    color:#38bdf8;
+    margin-bottom:8px;
+}
+
+.service-box p{
+    color:#cbd5f5;
+    font-size:14px;
+    line-height:1.5;
+}
+
+/* HOVER (ONLY SLIGHT LIFT — NO COLOR CHANGE) */
+.service-box:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(0,0,0,0.6);
+    border:1px solid rgba(56,189,248,0.3);
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero h1{
+        font-size:26px;
+    }
+}
+
+</style>
+
+{% endblock %}

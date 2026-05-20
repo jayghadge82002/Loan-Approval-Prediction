@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Approve AI - Loan Prediction</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+/* BODY */
+body{
+    min-height:100vh;
+    background:#0f172a;
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 40px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+}
+
+.logo img{
+    height:45px;
+    margin-right:10px;
+}
+
+.nav-links a{
+    margin-left:20px;
+    text-decoration:none;
+    color:#cbd5f5;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* MAIN */
+.container{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:30px;
+}
+
+/* CARD */
+.card{
+    width:380px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+    border-radius:18px;
+    padding:30px;
+    box-shadow:0 10px 35px rgba(0,0,0,0.6);
+}
+
+/* TITLE */
+.card h2{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+/* INPUT */
+.input-group{
+    position:relative;
+    margin:15px 0;
+}
+
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.2);
+    background:transparent;
+    color:#fff;
+    outline:none;
+}
+/* FIX SELECT DROPDOWN VISIBILITY */
+.input-group select{
+    background:transparent;
+    color:#fff;
+    appearance:none;
+}
+
+/* DROPDOWN OPTIONS (IMPORTANT) */
+.input-group select option{
+    background:#ffffff;   /* white background */
+    color:#000000;        /* black text */
+}
+
+/* FLOAT LABEL */
+.input-group label{
+    position:absolute;
+    left:12px;
+    top:50%;
+    transform:translateY(-50%);
+    font-size:13px;
+    color:#94a3b8;
+    pointer-events:none;
+    transition:0.3s;
+}
+
+/* FIXED FLOATING ISSUE */
+.input-group input:focus + label,
+.input-group input:valid + label,
+.input-group select:focus + label,
+.input-group select:valid + label{
+    top:-8px;
+    font-size:11px;
+    background:#0f172a;
+    padding:0 6px;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:#0f172a;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:translateY(-2px);
+    background:#0ea5e9;
+}
+
+/* LOADER */
+.loading{
+    display:none;
+    margin-top:10px;
+    color:#38bdf8;
+    text-align:center;
+}
+
+/* RESULT */
+.result{
+    margin-top:15px;
+    text-align:center;
+    font-size:18px;
+    font-weight:600;
+}
+
+.approved{
+    color:#22c55e;
+}
+
+.rejected{
+    color:#ef4444;
+}
+
+/* FOOTER */
+.footer{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(12px);
+    border-top:1px solid rgba(255,255,255,0.1);
+    padding:18px 30px;
+    color:#cbd5f5;
+}
+
+/* FOOTER LAYOUT */
+.footer-content{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+}
+
+.footer-left h3{
+    color:#38bdf8;
+    font-size:15px;
+}
+
+.footer-left p,
+.footer-center{
+    font-size:12px;
+    color:#94a3b8;
+}
+
+.footer-right a{
+    margin-left:12px;
+    text-decoration:none;
+    color:#cbd5f5;
+    font-size:12px;
+}
+
+.footer-right a:hover{
+    color:#38bdf8;
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .card{
+        width:100%;
+    }
+
+    .footer-content{
+        flex-direction:column;
+        text-align:center;
+    }
+}
+
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo/logo.png') }}">
+        <h2>Approve AI</h2>
+    </div>
+
+    <div class="nav-links">
+        <a href="/home">Home</a>
+        <a href="/about">About</a>
+        <a href="/services">Services</a>
+        <a href="/contact">Contact</a> 
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+<div class="card">
+
+<h2>🏦 Loan Prediction</h2>
+
+<form action="/predict" method="post" onsubmit="showLoader()">
+
+    <div class="input-group">
+        <input type="number" name="no_of_dependents" required>
+        <label>Dependents</label>
+    </div>
+
+    <div class="input-group">
+        <select name="education_enc" required>
+            <option value="1">Graduate</option>
+            <option value="0">Not Graduate</option>
+        </select>
+        <label>Education</label>
+    </div>
+
+    <div class="input-group">
+        <select name="self_employed_enc" required>
+            <option value="1">Yes</option>
+            <option value="0">No</option>
+        </select>
+        <label>Self Employed</label>
+    </div>
+
+    <div class="input-group">
+        <input type="number" name="income_annum" required>
+        <label>Income</label>
+    </div>
+
+    <div class="input-group">
+        <input type="number" name="loan_amount" required>
+        <label>Loan Amount</label>
+    </div>
+
+    <div class="input-group">
+        <input type="number" name="Loan_Term" required>
+        <label>Loan Term</label>
+    </div>
+
+    <div class="input-group">
+        <input type="number" name="cibil_score" required>
+        <label>CIBIL Score</label>
+    </div>
+
+    <div class="input-group">
+        <input type="number" name="Total_Assets_Value" required>
+        <label>Total Assets</label>
+    </div>
+
+    
+
+    <button type="submit">Predict</button>
+
+    <div class="loading" id="loading">⏳ Predicting...</div>
+
+</form>
+
+<!-- RESULT -->
+{% if prediction_text %}
+<div class="result {% if 'Approved' in prediction_text %}approved{% else %}rejected{% endif %}">
+    {{ prediction_text }}
+</div>
+{% endif %}
+
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-content">
+
+        <div class="footer-left">
+            <h3>Approve AI</h3>
+            <p>Smart Loan Prediction System</p>
+        </div>
+
+        <div class="footer-center">
+            © 2026 Approve AI
+        </div>
+
+        <div class="footer-right">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Support</a>
+        </div>
+
+    </div>
+</footer>
+
+<script>
+function showLoader(){
+    document.getElementById("loading").style.display="block";
+}
+</script>
+
+</body>
+</html>

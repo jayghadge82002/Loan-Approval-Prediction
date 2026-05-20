@@ -1,0 +1,203 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+        <img src="{{ url_for('static', filename='logo/logo.png') }}" class="logo">
+        <h1>About Approve AI</h1>
+        <p>Intelligent Loan Decision Support System</p>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="page">
+
+        <!-- MAIN CONTENT -->
+
+<div class="page">
+
+```
+<p>
+    <strong>- Approve AI</strong> is an intelligent loan prediction system developed to assist 
+    financial institutions in making faster, more accurate, and data-driven lending decisions.
+</p>
+
+<p>
+    <strong> - </strong> platform evaluates applicant information such as income, credit score, assets, 
+    employment status, and financial background using advanced machine learning algorithms 
+    to predict loan approval outcomes with high reliability.
+</p>
+
+<p>
+    <stron> - </stron>By automating the decision-making process, Approve AI significantly reduces manual workload, 
+    minimizes human error, and accelerates loan processing time, leading to improved operational efficiency.
+</p>
+
+<p>
+    <strong> - </strong>The system is designed with scalability and performance in mind, making it suitable for 
+    integration into real-world banking and financial systems. It ensures consistent and 
+    unbiased decision-making based on data rather than subjective judgment.
+</p>
+
+<p>
+    <strong> - </strong>Additionally, the application provides insights into prediction confidence, helping 
+    institutions better understand the risk associated with each loan application and 
+    make more informed financial decisions.
+</p>
+
+<p>
+    <strong> - </strong>Overall, Approve AI enhances customer experience by delivering quick responses, 
+    increasing transparency, and supporting smarter financial services in the digital era.
+</p>
+```
+
+</div>
+
+
+    </div>
+
+    <!-- DEVELOPER -->
+    <div class="card Developer ">
+
+        <h3>About the Developer</h3>
+
+        <p>
+            Developed by <strong>Jay Ravindra Ghadge & Shubham Subhash Haval</strong>, 
+            passionate about AI and intelligent systems.
+        </p>
+
+        <p>
+            📧 
+            <a href="mailto:jayghadge82002@gmail.com">
+                jayghadge82002@gmail.com
+            </a>
+        </p>
+
+    </div>
+
+</div>
+
+<style>
+
+/* PAGE */
+.page{
+    min-height:100vh;
+    background:#0f172a;
+    color:#fff;
+    padding:40px 20px;
+    font-family:'Poppins',sans-serif;
+}
+
+/* HERO */
+.hero{
+    text-align:center;
+    margin-bottom:30px;
+    animation:fadeDown 0.8s ease;
+}
+
+.logo{
+    height:70px;
+    margin-bottom:10px;
+}
+
+.hero h1{
+    font-size:32px;
+}
+
+.hero p{
+    color:#94a3b8;
+    margin-top:5px;
+}
+
+/* CARDS */
+.card{
+    max-width:800px;
+    margin:20px auto;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(18px);
+    border:1px solid rgba(255,255,255,0.1);
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    animation:fadeUp 1s ease;
+}
+
+/* TEXT */
+.card p{
+    color:#cbd5f5;
+    line-height:1.6;
+    margin-bottom:12px;
+}
+
+.card h3{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+/* LINK */
+.card a{
+    color:#38bdf8;
+    text-decoration:none;
+}
+
+.card a:hover{
+    text-decoration:underline;
+}
+
+/* HOVER EFFECT */
+.card:hover{
+    transform:translateY(-5px);
+    transition:0.3s;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+    from{opacity:0; transform:translateY(-20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+    .hero h1{
+        font-size:24px;
+    }
+}
+.page{
+    max-width:1300px;
+    width:95%;
+    margin:auto;
+    padding:60px 40px;
+}
+
+/* SPLIT LAYOUT */
+.content{
+    display:grid;
+    grid-template-columns:1fr 1fr;  /* 🔥 two columns */
+    gap:40px;
+    font-size:16px;
+    line-height:1.8;
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+    .content{
+        grid-template-columns:1fr;
+    }
+}
+/* CENTER LOGO */
+.logo-center{
+    display:block;
+    margin:0 auto 20px auto;
+    height:80px;   /* adjust size */
+}
+
+</style>
+
+{% endblock %}
